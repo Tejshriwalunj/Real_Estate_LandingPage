@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Landing Page</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .property-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .sticky-actions {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: white;
+            padding: 10px;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .filter-section {
+                display: none;
+                /* collapse into button for mobile */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="bg-primary text-white text-center p-4">
+        <h1>🏠 Find Your Dream Property</h1>
+        <p>Buy or Rent your perfect home today</p>
+    </header>
+
+    <!-- Filters -->
+    <div class="container my-4">
+        <div class="row">
+            <!-- Filter Section -->
+            <div class="col-md-3 filter-section">
+                <h5>Filters</h5>
+                <div class="mb-3">
+                    <label class="form-label">Property Type</label>
+                    <select id="propertyType" class="form-select">
+                        <option value="">All</option>
+                        <option value="buy">Buy</option>
+                        <option value="rent">Rent</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Price Range</label>
+                    <input type="range" class="form-range" min="1000000" max="10000000" step="100000" id="priceRange">
+                    <p>Max Price: <span id="priceValue">1 cr+</span></p>
+                </div>
+                <!-- Stats Counter -->
+                <div class="mb-3">
+                    <h3>Total Listings: <span id="counter">0</span></h3>
+                </div>
+            </div>
+
+            <!-- Properties Section -->
+            <div class="col-md-9">
+                <div class="row" id="propertyList">
+                    <!-- Example Property Card -->
+                    <div class="col-md-4 mb-4 property-card" data-type="buy" data-price="1000000">
+                        <div class="card">
+                            <img src="Images/Image1.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;10 L</h5>
+                                <p class="card-text">1BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 property-card" data-type="buy" data-price="2000000">
+                        <div class="card">
+                            <img src="Images/Image2.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;20 L</h5>
+                                <p class="card-text">1BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 property-card" data-type="buy" data-price="3000000">
+                        <div class="card">
+                            <img src="Images/Image3.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;30 L</h5>
+                                <p class="card-text">1BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 property-card" data-type="buy" data-price="4000000">
+                        <div class="card">
+                            <img src="Images/Image4.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;40 L</h5>
+                                <p class="card-text">2BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 property-card" data-type="buy" data-price="5000000">
+                        <div class="card">
+                            <img src="Images/Image5.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;50 L</h5>
+                                <p class="card-text">2BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 property-card" data-type="buy" data-price="6000000">
+                        <div class="card">
+                            <img src="Images/Image6.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;60 L</h5>
+                                <p class="card-text">2BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 property-card" data-type="buy" data-price="7000000">
+                        <div class="card">
+                            <img src="Images/Image7.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;70 L</h5>
+                                <p class="card-text">3BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 property-card" data-type="buy" data-price="8000000">
+                        <div class="card">
+                            <img src="Images/Image8.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;80 L</h5>
+                                <p class="card-text">3BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 property-card" data-type="buy" data-price="9000000">
+                        <div class="card">
+                            <img src="Images/Image9.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;90 L</h5>
+                                <p class="card-text">3BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4 property-card" data-type="rent" data-price="5000">
+                        <div class="card">
+                            <img src="Images/Image10.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;5K/Month</h5>
+                                <p class="card-text">1BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 property-card" data-type="rent" data-price="15000">
+                        <div class="card">
+                            <img src="Images/Image11.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;15K/Month</h5>
+                                <p class="card-text">1BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 property-card" data-type="rent" data-price="25000">
+                        <div class="card">
+                            <img src="Images/Image12.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;25K/Month</h5>
+                                <p class="card-text">2BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 property-card" data-type="rent" data-price="35000">
+                        <div class="card">
+                            <img src="Images/Image13.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;35K/Month</h5>
+                                <p class="card-text">2BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 property-card" data-type="rent" data-price="45000">
+                        <div class="card">
+                            <img src="Images/Image14.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;45K/Month</h5>
+                                <p class="card-text">3BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 property-card" data-type="rent" data-price="50000">
+                        <div class="card">
+                            <img src="Images/Image15.jpg" class="card-img-top" alt="House">
+                            <div class="card-body">
+                                <h5 class="card-title">&#8377;50K/Month</h5>
+                                <p class="card-text">3BHK Furnished Flat</p>
+                                <button class="btn btn-primary" onclick="openContact()">Contact Agent</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps Placeholder -->
+                <div class="my-4">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15078.524408844005!2d72.87765595!3d19.0759837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c63064f2a5d9%3A0xdeb49a2ef3f8b7c6!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1691570976624!5m2!1sen!2sin"
+                        width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Actions (Mobile) -->
+    <div class="sticky-actions d-md-none text-center">
+        <button class="btn btn-primary"
+            onclick="document.querySelector('.filter-section').classList.toggle('d-block')">Toggle Filters</button>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Contact Agent</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Your Name">
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email">
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" placeholder="Your Message"></textarea>
+                        </div>
+                        <button class="btn btn-primary">Send</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS + Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Elements
+        const priceRange = document.getElementById("priceRange");
+        const priceValue = document.getElementById("priceValue");
+        const propertyTypeSelect = document.getElementById("propertyType");
+
+        // Price settings for Buy and Rent
+        const priceSettings = {
+            buy: { min: 1000000, max: 10000000, step: 100000, default: 10000000 },
+            rent: { min: 5000, max: 50000, step: 1000, default: 50000 },
+            all: { min: 5000, max: 10000000, step: 5000, default: 5000000 }
+        };
+
+        // Price Slider Display
+        priceRange.addEventListener("input", function () {
+            priceValue.textContent = this.value;
+            filterProperties();
+        });
+
+        // Property Type Change
+        propertyTypeSelect.addEventListener("change", function () {
+            let type = this.value || "all"; // use "all" settings if empty
+            let settings = priceSettings[type];
+
+            // Update slider attributes
+            priceRange.min = settings.min;
+            priceRange.max = settings.max;
+            priceRange.step = settings.step;
+            priceRange.value = settings.default;
+
+            // Update displayed value
+            priceValue.textContent = settings.default;
+
+            // Filter properties based on new settings
+            filterProperties();
+        });
+
+        // Filter properties
+        function filterProperties() {
+            let maxPrice = parseInt(priceRange.value);
+            let type = propertyTypeSelect.value;
+            let cards = document.querySelectorAll(".property-card");
+
+            let count = 0;
+            cards.forEach(card => {
+                let price = parseInt(card.dataset.price);
+                let propertyType = card.dataset.type;
+                if ((type === "" || propertyType === type) && price <= maxPrice) {
+                    card.style.display = "block";
+                    count++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            // Update Counter
+            document.getElementById("counter").textContent = count;
+        }
+
+        // Contact Modal
+        function openContact() {
+            let modal = new bootstrap.Modal(document.getElementById('contactModal'));
+            modal.show();
+        }
+
+        // Initial Counter
+        window.onload = function () {
+            document.getElementById("counter").textContent = document.querySelectorAll(".property-card").length;
+        }
+
+    </script>
+
+</body>
+
+</html>
